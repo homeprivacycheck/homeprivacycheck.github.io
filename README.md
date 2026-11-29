@@ -2,6 +2,8 @@
 
 A free web quiz. People pick the smart devices they own, answer a few questions, and get a checklist of privacy settings to change with the exact menu path for each. No account, no backend, no tracking. Answers stay in the visitor's browser.
 
+**Live site:** https://homeprivacycheck.github.io
+
 Design decisions and rules: `design/DESIGN.md`. The board of three style directions we compared is kept out of this repo because it loads fonts from Google.
 
 ## Run it locally
@@ -13,6 +15,16 @@ python3 -m http.server 8332 --bind 127.0.0.1
 ```
 
 Then open http://localhost:8332. Opening `index.html` directly from Finder won't work, because the quiz loads its content files over HTTP.
+
+## Publishing
+
+The site is GitHub Pages, served from the `main` branch of this repo. Push to `main` and the live site updates in about a minute. GitHub adds no analytics or cookies, and this repo is public so anyone can check that the quiz collects nothing.
+
+To edit without installing anything, open a file on github.com, click the pencil icon, and commit to `main`.
+
+## QR code
+
+`assets/qr-code-labeled.svg` (code with the address underneath) is for flyers and slides. `assets/qr-code.svg` and `assets/qr-code.png` are the code alone. The code holds the site address directly, with no redirect or scan counter, so it never expires and scanning it tracks no one. If the address ever changes, edit `URL` in `assets/make_qr.py` and run it (`pip install segno` first).
 
 ## Status (Nov 28, 2026)
 
@@ -52,4 +64,4 @@ Only include a step if a manufacturer help page or a trusted guide backs it up. 
 
 - Confirm the Alexa steps marked as citing the general FAQ against their specific help pages (voice purchasing, presence detection, Follow Up Mode, chat history).
 - Confirm the exact name of the human-review toggle in a real Alexa app.
-- Pick hosting (GitHub Pages works) and make the QR code.
+- Scan the printed QR code with an iPhone camera, Google Lens on Android, and an older phone.
