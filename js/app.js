@@ -156,6 +156,53 @@
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var CHECK_SMALL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  var ROOMBA_ROUTE = 'M236 206 L236 168 L172 168 L172 104 L152 104 L152 17 L318 17 L318 46 L156 46 L156 68 L84 68 L84 96 L112 96 L112 68 L156 68 L156 104 L172 104 L172 168 L236 168 Z';
+  var roombaFrame = null;
+
+  function playRoomba() {
+    var plan = document.getElementById('plan');
+    if (!plan || roombaFrame) return;
+    var route = plan.querySelector('#roomba-route');
+    var trail = plan.querySelector('#roomba-trail');
+    var bot = plan.querySelector('.marker.roams');
+    if (!route || !trail || !bot) return;
+    var glyph = bot.querySelector('.glyph');
+    var len = route.getTotalLength();
+    trail.style.transition = 'none';
+    trail.style.opacity = '1';
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      trail.style.strokeDashoffset = '0';
+      setTimeout(function () { trail.style.transition = 'opacity 1.2s'; trail.style.opacity = '0'; }, 2500);
+      return;
+    }
+
+    var duration = 10000, start = null;
+    function frame(now) {
+      if (!document.body.contains(bot)) { roombaFrame = null; return; } // plan was redrawn
+      if (start === null) start = now;
+      var p = Math.min(1, (now - start) / duration);
+      var d = p * len;
+      var pt = route.getPointAtLength(d);
+      var ahead = route.getPointAtLength(Math.min(len, d + 1.5));
+      bot.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ' ' + pt.y.toFixed(2) + ')');
+      if (ahead.x !== pt.x || ahead.y !== pt.y) {
+        var angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180 / Math.PI + 90; // glyph's front faces up
+        glyph.setAttribute('transform', 'rotate(' + angle.toFixed(1) + ')');
+      }
+      trail.style.strokeDashoffset = String(1 - p);
+      if (p < 1) {
+        roombaFrame = requestAnimationFrame(frame);
+      } else {
+        roombaFrame = null;
+        glyph.removeAttribute('transform');
+        trail.style.transition = 'opacity 1.4s';
+        trail.style.opacity = '0';
+      }
+    }
+    roombaFrame = requestAnimationFrame(frame);
+  }
+
   /* An architectural plan: thick outer walls, thinner inner walls with door
      openings, quarter-circle door swings, window marks, light furniture. */
   function floorPlan(mode) {
@@ -188,32 +235,41 @@
     s += '<path stroke-width="3" d="M130 6v44M130 86v38M6 124h34M76 124h54M130 124h10M200 124h134M130 124v36M130 196v38M210 124v26M210 186v48"/>';
     s += '</g>';
     // labels
-    s += '<text class="room-label" x="62" y="62">Kitchen</text>';
-    s += '<text class="room-label" x="146" y="30">Living room</text>';
-    s += '<text class="room-label" x="60" y="150">Entry</text>';
-    s += '<text class="room-label" x="252" y="228">Bedroom</text>';
+    s += '<text class="room-label" x="62" y="62">' + esc(t('room_kitchen')) + '</text>';
+    s += '<text class="room-label" x="146" y="30">' + esc(t('room_living')) + '</text>';
+    s += '<text class="room-label" x="60" y="150">' + esc(t('room_entry')) + '</text>';
+    s += '<text class="room-label" x="252" y="228">' + esc(t('room_bedroom')) + '</text>';
+
+    // The Roomba's cleaning route: bedroom, hall, a sweep of the living room, a loop through the kitchen, and home.
+    // Drawn faintly at rest. Tapping the Roomba drives it along the route and leaves a trail, the way it maps a home.
+    if (device('roomba')) {
+      s += '<path id="roomba-route" d="' + ROOMBA_ROUTE + '" fill="none" stroke="' + mute + '" stroke-width="1.2" stroke-dasharray="1.5 3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>';
+      s += '<path id="roomba-trail" d="' + ROOMBA_ROUTE + '" pathLength="1" fill="none" stroke="#7A7262" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>';
+    }
 
     // markers
     DEVICES.forEach(function (d) {
       var x = d.marker[0], y = d.marker[1];
       var ready = !!CONTENT[d.id];
       var sel = S.selected.indexOf(d.id) !== -1;
-      var g = '<g class="marker' + (ready ? ' ready' : '') + '" data-dev="' + d.id + '" transform="translate(' + x + ' ' + y + ')">';
+      var roams = d.id === 'roomba';
+      var g = '<g class="marker' + (ready ? ' ready' : '') + (roams ? ' roams' : '') + '" data-dev="' + d.id + '" transform="translate(' + x + ' ' + y + ')">';
       var ring, fill, glyph;
       if (mode === 'pick') {
         fill = sel ? ink : paper;
         glyph = sel ? paper : (ready ? ink : mute);
         ring = '<circle r="13" fill="' + fill + '" stroke="' + (ready ? ink : mute) + '" stroke-width="1.6"' + (ready ? '' : ' stroke-dasharray="2.5 2.5"') + '/>';
         g += ring;
-        if (ready) g += '<circle r="20" fill="transparent"/>'; // larger hit area
+        if (ready || roams) g += '<circle r="20" fill="transparent"/>'; // larger hit area
       } else {
         var active = sel && ready;
         var open = active && deviceHasOpenSteps(d.id);
         if (open) g += '<circle class="halo" r="21" fill="' + stamp + '"/>';
         g += '<circle r="13" fill="' + paper + '" stroke="' + (open ? stamp : (active ? ink : mute)) + '" stroke-width="' + (open ? 2 : 1.6) + '"' + (active ? '' : ' stroke-dasharray="2.5 2.5"') + '/>';
         glyph = active ? ink : mute;
+        if (roams) g += '<circle r="20" fill="transparent"/>';
       }
-      g += '<g fill="none" stroke="' + glyph + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[d.glyph] + '</g>';
+      g += '<g class="glyph" fill="none" stroke="' + glyph + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[d.glyph] + '</g>';
       g += '</g>';
       s += g;
     });
@@ -221,12 +277,21 @@
     return s;
   }
 
+  function planCaption() {
+    return '<figcaption class="plan-caption">' + esc(t('plan_caption')) + ' ' + esc(t('plan_roomba')) + '</figcaption>';
+  }
+
   /* ---------------- Header ---------------- */
 
   // Stack the name on two lines like a masthead: "Smart home / privacy check"
   function markText(title) {
     var words = title.split(' ');
-    var cut = Math.ceil(words.length / 2);
+    // Pick the break that keeps the longer line as short as possible (works for any language).
+    var cut = 1, best = Infinity;
+    for (var i = 1; i < words.length; i++) {
+      var longest = Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length);
+      if (longest < best) { best = longest; cut = i; }
+    }
     return '<span>' + esc(words.slice(0, cut).join(' ')) + '</span><span>' + esc(words.slice(cut).join(' ')) + '</span>';
   }
 
@@ -315,7 +380,7 @@
     return '<main class="screen">' +
       '<p class="kicker">' + esc(t('devices_kicker')) + '</p>' +
       '<h1 id="h" tabindex="-1">' + esc(t('devices_title')) + '</h1>' +
-      '<figure class="plan pick" id="plan">' + floorPlan('pick') + '</figure>' +
+      '<figure class="plan pick"><div id="plan">' + floorPlan('pick') + '</div>' + planCaption() + '</figure>' +
       '<p class="context" style="border:0;padding-top:0;margin-top:1rem">' + esc(t('devices_context')) + '</p>' +
       '<div class="answers" style="margin-top:.8rem" role="group" aria-labelledby="h">' + tiles + '</div>' +
       '<p class="soon-note" id="soon-note" aria-live="polite" hidden></p>' +
@@ -445,7 +510,7 @@
       '<p class="kicker">' + esc(t('check_kicker')) + '</p>' +
       '<h1 id="h" tabindex="-1">' + esc(title) + '</h1>' +
       '<div id="progress">' + progressHTML() + '</div>' +
-      '<figure class="plan" id="plan">' + floorPlan('status') + '</figure>' +
+      '<figure class="plan"><div id="plan">' + floorPlan('status') + '</div>' + planCaption() + '</figure>' +
       '<p class="legend" id="legend"' + (k.done === k.n ? ' hidden' : '') + '><i aria-hidden="true"></i>' + esc(t('legend')) + '</p>' +
       '<p class="help">' + esc(t('check_help')) + '</p>' +
       sections +
@@ -475,6 +540,11 @@
     document.documentElement.dir = lang ? lang.dir : 'ltr';
     document.documentElement.classList.toggle('large', !!S.large);
     document.title = t('title');
+    var draft = document.getElementById('draft');
+    if (draft) {
+      draft.hidden = !(lang && lang.draft);
+      draft.textContent = lang && lang.draft ? t('draft_note') : '';
+    }
   }
 
   function render(moveFocus) {
@@ -576,6 +646,8 @@
       document.getElementById('aa').setAttribute('aria-pressed', String(S.large));
       return;
     }
+    var bot = e.target.closest('.plan .marker.roams');
+    if (bot && !(bot.classList.contains('ready') && bot.closest('.plan.pick'))) { playRoomba(); return; }
     var marker = e.target.closest('.plan.pick .marker.ready');
     if (marker) {
       var id = marker.getAttribute('data-dev');
@@ -584,6 +656,7 @@
       if (input) { input.checked = S.selected.indexOf(id) !== -1; input.closest('.answer').classList.toggle('is-on', input.checked); }
       document.getElementById('plan').innerHTML = floorPlan('pick');
       hideError();
+      if (marker.classList.contains('roams')) playRoomba(); // once Roomba has a checklist, a tap selects it and still drives
       return;
     }
     var soon = e.target.closest('[data-soon]');

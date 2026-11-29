@@ -4,13 +4,13 @@
       "id": "alexa",
       "status": "ready",
       "name": {
-        "en": "Amazon Alexa"
+        "en": "Amazon Alexa", "es": "Amazon Alexa", "ar": "Amazon Alexa"
       },
       "short": {
-        "en": "Alexa"
+        "en": "Alexa", "es": "Alexa", "ar": "Alexa"
       },
       "examples": {
-        "en": "Echo, Echo Dot, Echo Show"
+        "en": "Echo, Echo Dot, Echo Show", "es": "Echo, Echo Dot, Echo Show", "ar": "Echo، Echo Dot، Echo Show"
       },
       "room": "living",
       "glyph": "speaker",
@@ -20,13 +20,13 @@
       "id": "ring",
       "status": "research",
       "name": {
-        "en": "Ring doorbell or camera"
+        "en": "Ring doorbell or camera", "es": "Timbre o cámara Ring", "ar": "جرس باب أو كاميرا Ring"
       },
       "short": {
-        "en": "Ring"
+        "en": "Ring", "es": "Ring", "ar": "Ring"
       },
       "examples": {
-        "en": "Video Doorbell, Stick Up Cam"
+        "en": "Video Doorbell, Stick Up Cam", "es": "Video Doorbell, Stick Up Cam", "ar": "Video Doorbell، Stick Up Cam"
       },
       "room": "entry",
       "glyph": "doorbell",
@@ -36,29 +36,29 @@
       "id": "roomba",
       "status": "research",
       "name": {
-        "en": "iRobot Roomba"
+        "en": "iRobot Roomba", "es": "iRobot Roomba", "ar": "iRobot Roomba"
       },
       "short": {
-        "en": "Roomba"
+        "en": "Roomba", "es": "Roomba", "ar": "Roomba"
       },
       "examples": {
-        "en": "Any Roomba robot vacuum"
+        "en": "Any Roomba robot vacuum", "es": "Cualquier aspiradora robot Roomba", "ar": "أي مكنسة روبوتية من Roomba"
       },
       "room": "bedroom",
       "glyph": "vacuum",
-      "marker": [276, 186]
+      "marker": [236, 206]
     },
     {
       "id": "fridge",
       "status": "research",
       "name": {
-        "en": "Smart fridge"
+        "en": "Smart fridge", "es": "Refrigerador inteligente", "ar": "ثلاجة ذكية"
       },
       "short": {
-        "en": "Fridge"
+        "en": "Fridge", "es": "Refrigerador", "ar": "الثلاجة"
       },
       "examples": {
-        "en": "Any fridge that connects to Wi‑Fi"
+        "en": "Any fridge that connects to Wi‑Fi", "es": "Cualquier refrigerador que se conecte a Wi‑Fi", "ar": "أي ثلاجة تتصل بشبكة Wi‑Fi"
       },
       "room": "kitchen",
       "glyph": "fridge",

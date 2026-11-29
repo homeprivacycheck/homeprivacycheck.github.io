@@ -30,7 +30,7 @@ One accent, used for one meaning. No gradients, no shadows except the soft drop 
 |---|---|---|
 | Headlines | Newsreader 500 | Editorial serif with optical sizes. Questions and screen titles only. |
 | Everything else | Atkinson Hyperlegible Next 400/700 | Designed by the Braille Institute for low-vision readers. |
-| Arabic | Noto Naskh Arabic 400/600 | Swapped in automatically when `lang="ar"`. |
+| Arabic | Noto Naskh Arabic 400/600 | Sits after the Latin fonts in every stack, so Arabic letters use it and English words inside Arabic text keep the quiz's fonts. Letter spacing is turned off in Arabic because it breaks how letters join. |
 
 Base size is 17px. A large text button in the header raises it to 20px. Headlines use `clamp()` so they stay big on phones without overflowing. Labels in small caps style (uppercase, 0.08em tracking) are used sparingly for kickers like "Alexa, question 3 of 5."
 
@@ -53,13 +53,15 @@ Fonts are stored with the site. The live quiz never calls Google Fonts or any ot
 
 **Checklist item.** A square checkbox, a bold title, an optional stamp, the menu path written as `More › Settings › Voice Purchasing` with red separators, and one plain sentence on why it matters. A "Source" link sits under it. Checking an item strikes through the title and fades it.
 
-**Floor plan.** An architectural drawing, not clip art: thick walls, door swing arcs, window ticks, room labels in small caps. Each device sits in its room as a small marker. On the device picker, tapping a marker or the list below selects it. On the checklist, a device with unchecked steps has a red halo, and the halo disappears when all its steps are done.
+**Floor plan.** An architectural drawing, not clip art: thick walls, door swing arcs, window ticks, room labels in small caps. Each device sits in a likely room as a small marker, and a caption says it's an example home, since people keep devices in different places. On the device picker, tapping a marker or the list below selects it. On the checklist, a device with unchecked steps has a red halo, and the halo disappears when all its steps are done.
+
+**Roomba route.** The Roomba has no fixed room. A faint dotted route runs from its dock through the hall, the living room, and the kitchen. Tapping the Roomba drives it along the route for 10 seconds, turning at corners and leaving a gray trail that fades when it docks. It shows, without words, that a robot vacuum maps the whole home.
 
 **"What it collects" panel.** A short two-column panel shown once per device after its questions: what the device collects, and where that data goes. Plain sentences, each one traceable to the Device Matrix.
 
 ## Motion
 
-Screens fade in and rise 8px over 220ms. Checking an item draws the check mark. That's all. Everything is turned off for people who set "reduce motion" on their phones.
+Screens fade in and rise 8px over 220ms. Checking an item draws the check mark. The Roomba drives its route only when someone taps it. That's all. For people who set "reduce motion" on their phones, screens and checks don't animate and the Roomba's route simply appears, without the vacuum moving.
 
 ## Print
 

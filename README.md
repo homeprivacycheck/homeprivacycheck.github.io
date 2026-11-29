@@ -35,7 +35,7 @@ To edit without installing anything, open a file on github.com, click the pencil
 | iRobot Roomba | none yet | Shows as "Checklist coming soon" |
 | Smart fridge | none yet | Shows as "Checklist coming soon" |
 
-Spanish and Arabic are wired in (right-to-left layout works) but have no translations yet.
+Spanish and Arabic are full drafts (Nov 28) and show a "draft translation" notice. They need a fluent speaker to review them before the pitch; when a language is approved, delete `"draft": true` for it in `content/ui.json`. Menu path labels and source titles stay in English on purpose, because they have to match what people see in the app. The Follow Up Mode voice command also stays in English, since Alexa answers in whatever language the Echo is set to.
 
 Fonts are self-hosted in `fonts/` (Latin and extended Latin for Atkinson Hyperlegible Next and Newsreader, Arabic for Noto Naskh Arabic, about 360 KB total). The page makes no requests to any other server. The Arabic file only downloads when Arabic text is on screen. All three families use the SIL Open Font License 1.1, with no reserved font names. Each license sits next to the fonts as `OFL-<font>.txt`.
 

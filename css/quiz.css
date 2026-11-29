@@ -10,8 +10,8 @@
   --stamp: #C8401E;
   --on-ink-mute: #CFC7B6;
 
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --serif: "Newsreader", "Noto Naskh Arabic", "Iowan Old Style", Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Noto Naskh Arabic", system-ui, sans-serif;
   --arabic: "Noto Naskh Arabic", "Geeza Pro", serif;
 
   --radius: 4px;
@@ -30,8 +30,15 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-html[lang="ar"] body { font-family: var(--arabic), var(--sans); }
-html[lang="ar"] h1, html[lang="ar"] h2 { font-family: var(--arabic); font-weight: 600; letter-spacing: 0; }
+/* Arabic: our Latin fonts come first so English words (menu paths, brand names) keep the quiz's look.
+   They have no Arabic letters, so Arabic text falls through to Noto Naskh. */
+html[lang="ar"] body { font-family: "Atkinson Hyperlegible Next", "Noto Naskh Arabic", "Geeza Pro", sans-serif; }
+html[lang="ar"] h1, html[lang="ar"] h2 { font-family: "Newsreader", "Noto Naskh Arabic", "Geeza Pro", serif; font-weight: 600; letter-spacing: 0; }
+/* Letter spacing pulls Arabic letters apart and breaks how they join, so small caps-style labels drop it. */
+html[lang="ar"] .kicker, html[lang="ar"] .stamp, html[lang="ar"] .tag-habit, html[lang="ar"] .soon-tag,
+html[lang="ar"] .learn-block h2, html[lang="ar"] .plan .room-label { letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .plan .room-label { font-family: "Noto Naskh Arabic", serif; font-size: 10px; }
+html[lang="ar"] .learn-block h2 { font-family: var(--sans); font-weight: 700; }
 
 h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -69,7 +76,8 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 }
 .mark svg { width: 1.5rem; height: 1.5rem; flex: none; }
 .mark-text { display: flex; flex-direction: column; line-height: 1.12; font-size: .8rem; }
-.mark-text span { white-space: nowrap; }
+.mark { min-width: 0; }
+.mark-text { min-width: 0; }
 .tools { display: flex; gap: .4rem; align-items: center; flex: none; }
 .pill {
   appearance: none; -webkit-appearance: none;
@@ -79,6 +87,13 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 select.pill { padding-inline-end: 1.9rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231D1B17' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: .6rem; background-position: right .75rem center; }
 [dir="rtl"] select.pill { background-position: left .75rem center; }
 .pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.draft-note {
+  margin-top: .5rem; padding: .45rem .7rem;
+  border: 1px dashed #BDB4A2; border-radius: var(--radius);
+  font-size: .76rem; color: var(--ink-soft); line-height: 1.4;
+}
+@media print { .draft-note:not([hidden]) { display: block; border-color: #999; } }
 
 .meter { display: flex; gap: 4px; margin-top: .9rem; }
 .meter i { flex: 1; height: 3px; background: var(--rule); }
@@ -221,7 +236,8 @@ h2 {
 .plan svg { display: block; width: 100%; height: auto; }
 .plan .room-label { font: 700 8.5px var(--sans); letter-spacing: .12em; fill: var(--mute); text-transform: uppercase; }
 .plan .marker { cursor: default; }
-.plan.pick .marker.ready { cursor: pointer; }
+.plan.pick .marker.ready, .plan .marker.roams { cursor: pointer; }
+.plan-caption { margin-top: .6rem; font-size: .78rem; color: var(--mute); text-wrap: pretty; }
 .plan .halo { transform-box: fill-box; transform-origin: center; animation: halo 2.6s ease-in-out infinite; }
 @keyframes halo { 0%, 100% { transform: scale(1); opacity: .2; } 50% { transform: scale(1.22); opacity: .07; } }
 .legend {

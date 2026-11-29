@@ -4,206 +4,628 @@
   "checked": "2026-11-20",
   "status": "draft",
   "sources": {
-    "faq": { "label": "Amazon, Alexa and Alexa Device FAQs", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201602230" },
-    "voice-history": { "label": "Amazon help, voice recording settings", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH" },
-    "review-history": { "label": "Amazon help, review Alexa history", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GHXNJNLTRWCTBBGW" },
-    "sidewalk": { "label": "Amazon help, Amazon Sidewalk", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GZ4VSNFMBDHLRJUK" },
-    "ftc": { "label": "FTC and DOJ, United States v. Amazon.com (Alexa), 2023", "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/amazon-alexa" },
-    "techcrunch": { "label": "TechCrunch, March 15, 2025", "url": "https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28" },
-    "police": { "label": "Amazon, law enforcement information requests", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYSDRGWQ2C2CRYEF" }
+    "faq": {
+      "label": "Amazon, Alexa and Alexa Device FAQs",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201602230"
+    },
+    "voice-history": {
+      "label": "Amazon help, voice recording settings",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH"
+    },
+    "review-history": {
+      "label": "Amazon help, review Alexa history",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GHXNJNLTRWCTBBGW"
+    },
+    "sidewalk": {
+      "label": "Amazon help, Amazon Sidewalk",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GZ4VSNFMBDHLRJUK"
+    },
+    "ftc": {
+      "label": "FTC and DOJ, United States v. Amazon.com (Alexa), 2023",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/amazon-alexa"
+    },
+    "techcrunch": {
+      "label": "TechCrunch, March 15, 2025",
+      "url": "https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28"
+    },
+    "police": {
+      "label": "Amazon, law enforcement information requests",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYSDRGWQ2C2CRYEF"
+    }
   },
-
   "questions": [
     {
       "id": "screen",
-      "prompt": { "en": "Does your Echo have a screen?" },
-      "context": { "en": "Echo Show models have a screen and a camera, which changes what your Echo can collect." },
+      "prompt": {
+        "en": "Does your Echo have a screen?",
+        "es": "¿Tu Echo tiene pantalla?",
+        "ar": "هل يحتوي جهاز Echo لديك على شاشة؟"
+      },
+      "context": {
+        "en": "Echo Show models have a screen and a camera, which changes what your Echo can collect.",
+        "es": "Los modelos Echo Show tienen pantalla y cámara, lo que cambia lo que tu Echo puede recoger.",
+        "ar": "تحتوي أجهزة Echo Show على شاشة وكاميرا، وهذا يغيّر نوع البيانات التي يمكن أن يجمعها جهازك."
+      },
       "options": [
-        { "value": "yes", "label": { "en": "Yes, it's an Echo Show" } },
-        { "value": "no", "label": { "en": "No, it's a speaker" } },
-        { "value": "both", "label": { "en": "I have both kinds" } },
-        { "value": "unsure", "label": { "en": "I'm not sure" } }
+        {
+          "value": "yes",
+          "label": {
+            "en": "Yes, it's an Echo Show",
+            "es": "Sí, es un Echo Show",
+            "ar": "نعم، إنه Echo Show"
+          }
+        },
+        {
+          "value": "no",
+          "label": {
+            "en": "No, it's a speaker",
+            "es": "No, es un altavoz",
+            "ar": "لا، إنه سماعة"
+          }
+        },
+        {
+          "value": "both",
+          "label": {
+            "en": "I have both kinds",
+            "es": "Tengo de los dos",
+            "ar": "لدي النوعان"
+          }
+        },
+        {
+          "value": "unsure",
+          "label": {
+            "en": "I'm not sure",
+            "es": "No lo sé",
+            "ar": "لا أعرف"
+          }
+        }
       ]
     },
     {
       "id": "kids",
-      "prompt": { "en": "Do any children use your Echo?" },
-      "context": { "en": "In 2023 the FTC found that Amazon kept children's voice recordings by default, even after some parents asked for them to be deleted." },
+      "prompt": {
+        "en": "Do any children use your Echo?",
+        "es": "¿Algún niño o niña usa tu Echo?",
+        "ar": "هل يستخدم أي طفل جهاز Echo لديك؟"
+      },
+      "context": {
+        "en": "In 2023 the FTC charged that Amazon kept children's voice recordings by default, even after some parents asked for them to be deleted.",
+        "es": "En 2023, la FTC acusó a Amazon de guardar de forma predeterminada las grabaciones de voz de los niños, incluso después de que algunos padres pidieran borrarlas.",
+        "ar": "في عام 2023، اتهمت لجنة التجارة الفيدرالية الأمريكية (FTC) شركة Amazon بالاحتفاظ بتسجيلات أصوات الأطفال بشكل افتراضي، حتى بعد أن طلب بعض الآباء حذفها."
+      },
       "options": [
-        { "value": "yes", "label": { "en": "Yes" } },
-        { "value": "no", "label": { "en": "No" } },
-        { "value": "unsure", "label": { "en": "I'm not sure" } }
+        {
+          "value": "yes",
+          "label": {
+            "en": "Yes",
+            "es": "Sí",
+            "ar": "نعم"
+          }
+        },
+        {
+          "value": "no",
+          "label": {
+            "en": "No",
+            "es": "No",
+            "ar": "لا"
+          }
+        },
+        {
+          "value": "unsure",
+          "label": {
+            "en": "I'm not sure",
+            "es": "No lo sé",
+            "ar": "لا أعرف"
+          }
+        }
       ]
     },
     {
       "id": "shop",
-      "prompt": { "en": "Do you ever buy things by asking Alexa?" },
-      "context": { "en": "Voice purchasing is turned on when you set up an Echo, whether you use it or not." },
+      "prompt": {
+        "en": "Do you ever buy things by asking Alexa?",
+        "es": "¿Alguna vez compras cosas pidiéndoselo a Alexa?",
+        "ar": "هل تشتري أشياء أحيانًا عن طريق الطلب من Alexa؟"
+      },
+      "context": {
+        "en": "Voice purchasing is turned on when you set up an Echo, whether you use it or not.",
+        "es": "Las compras por voz quedan activadas al configurar un Echo, las uses o no.",
+        "ar": "تكون ميزة الشراء الصوتي مفعّلة عند إعداد جهاز Echo، سواء استخدمتها أم لا."
+      },
       "options": [
-        { "value": "yes", "label": { "en": "Yes" } },
-        { "value": "no", "label": { "en": "No" } },
-        { "value": "unsure", "label": { "en": "I'm not sure" } }
+        {
+          "value": "yes",
+          "label": {
+            "en": "Yes",
+            "es": "Sí",
+            "ar": "نعم"
+          }
+        },
+        {
+          "value": "no",
+          "label": {
+            "en": "No",
+            "es": "No",
+            "ar": "لا"
+          }
+        },
+        {
+          "value": "unsure",
+          "label": {
+            "en": "I'm not sure",
+            "es": "No lo sé",
+            "ar": "لا أعرف"
+          }
+        }
       ]
     },
     {
       "id": "alexaplus",
-      "prompt": { "en": "Have you switched to Alexa+?" },
-      "context": { "en": "Alexa+ is Amazon's newer assistant. It opened to everyone in the US in February 2026 and turns on some extra listening features." },
+      "prompt": {
+        "en": "Have you switched to Alexa+?",
+        "es": "¿Ya cambiaste a Alexa+?",
+        "ar": "هل انتقلت إلى Alexa+؟"
+      },
+      "context": {
+        "en": "Alexa+ is Amazon's newer assistant. It opened to everyone in the US in February 2026 and turns on some extra listening features.",
+        "es": "Alexa+ es el asistente más nuevo de Amazon. Se abrió a todo el público de EE. UU. en febrero de 2026 y activa algunas funciones de escucha adicionales.",
+        "ar": "Alexa+ هو المساعد الأحدث من Amazon. أصبح متاحًا للجميع في الولايات المتحدة في فبراير 2026، ويفعّل بعض ميزات الاستماع الإضافية."
+      },
       "options": [
-        { "value": "yes", "label": { "en": "Yes" } },
-        { "value": "no", "label": { "en": "No" } },
-        { "value": "unsure", "label": { "en": "I'm not sure" } }
+        {
+          "value": "yes",
+          "label": {
+            "en": "Yes",
+            "es": "Sí",
+            "ar": "نعم"
+          }
+        },
+        {
+          "value": "no",
+          "label": {
+            "en": "No",
+            "es": "No",
+            "ar": "لا"
+          }
+        },
+        {
+          "value": "unsure",
+          "label": {
+            "en": "I'm not sure",
+            "es": "No lo sé",
+            "ar": "لا أعرف"
+          }
+        }
       ]
     },
     {
       "id": "changed",
-      "prompt": { "en": "Have you ever changed Alexa's privacy settings?" },
-      "context": { "en": "Amazon removed one of its privacy options in March 2025, so a choice you made before then may not work the way you left it." },
+      "prompt": {
+        "en": "Have you ever changed Alexa's privacy settings?",
+        "es": "¿Alguna vez cambiaste los ajustes de privacidad de Alexa?",
+        "ar": "هل سبق أن غيّرت إعدادات الخصوصية في Alexa؟"
+      },
+      "context": {
+        "en": "Amazon removed one of its privacy options in March 2025, so a choice you made before then may not work the way you left it.",
+        "es": "Amazon eliminó una de sus opciones de privacidad en marzo de 2025, así que algo que elegiste antes quizá ya no funcione como lo dejaste.",
+        "ar": "ألغت Amazon أحد خيارات الخصوصية في مارس 2025، لذلك قد لا يعمل اختيار قمت به قبل ذلك كما تركته."
+      },
       "options": [
-        { "value": "yes", "label": { "en": "Yes" } },
-        { "value": "no", "label": { "en": "No" } },
-        { "value": "unsure", "label": { "en": "I don't remember" } }
+        {
+          "value": "yes",
+          "label": {
+            "en": "Yes",
+            "es": "Sí",
+            "ar": "نعم"
+          }
+        },
+        {
+          "value": "no",
+          "label": {
+            "en": "No",
+            "es": "No",
+            "ar": "لا"
+          }
+        },
+        {
+          "value": "unsure",
+          "label": {
+            "en": "I don't remember",
+            "es": "No me acuerdo",
+            "ar": "لا أتذكر"
+          }
+        }
       ]
     }
   ],
-
   "collects": {
     "picks_up": [
-      { "en": "Your voice after the wake word, plus a moment before it. A TV or a word like \"Alex\" can wake it by mistake." },
-      { "en": "A log of your smart home devices, even when you change them by hand instead of asking Alexa." },
-      { "en": "On an Echo Show, the camera, for video calls, Live View, and face recognition." },
-      { "en": "On some models, whether someone is in the room, sensed with ultrasound and Wi‑Fi signals." }
+      {
+        "en": "Your voice after the wake word, plus a moment before it. A TV or a word like \"Alex\" can wake it by mistake.",
+        "es": "Tu voz después de la palabra de activación, más un instante antes. Una tele o una palabra parecida, como \"Alex\", puede activarlo por error.",
+        "ar": "صوتك بعد كلمة التنبيه، بالإضافة إلى لحظة قصيرة قبلها. قد يتنبّه الجهاز بالخطأ بسبب التلفاز أو كلمة مشابهة مثل \"Alex\"."
+      },
+      {
+        "en": "A log of your smart home devices, even when you change them by hand instead of asking Alexa.",
+        "es": "Un registro de tus dispositivos inteligentes, incluso cuando los cambias a mano en lugar de pedírselo a Alexa.",
+        "ar": "سجلًا لأجهزة منزلك الذكية، حتى عندما تغيّرها بيدك بدلًا من الطلب من Alexa."
+      },
+      {
+        "en": "On an Echo Show, the camera, for video calls, Live View, and face recognition.",
+        "es": "En un Echo Show, la cámara: para videollamadas, Live View y reconocimiento facial.",
+        "ar": "في Echo Show: الكاميرا، لمكالمات الفيديو وميزة Live View والتعرّف على الوجه."
+      },
+      {
+        "en": "On some models, whether someone is in the room, sensed with ultrasound and Wi‑Fi signals.",
+        "es": "En algunos modelos, si hay alguien en la habitación, detectado con ultrasonido y señales de Wi‑Fi.",
+        "ar": "في بعض الطرازات: وجود شخص في الغرفة، عبر الموجات فوق الصوتية وإشارات Wi‑Fi."
+      }
     ],
     "goes_to": [
-      { "en": "Amazon's cloud. Since March 28, 2025, every request goes there, with no option to keep it on the device." },
-      { "en": "People at Amazon, who review a small sample of recordings to improve Alexa." },
-      { "en": "Amazon's ad system. What you ask Alexa can shape the ads you see." },
-      { "en": "Companies that make Alexa skills. They can get your advertising ID and sometimes your name, email, or location." },
-      { "en": "Police, if they bring a warrant or court order." }
+      {
+        "en": "Amazon's cloud. Since March 28, 2025, every request goes there, with no option to keep it on the device.",
+        "es": "A la nube de Amazon. Desde el 28 de marzo de 2025, todas las solicitudes van ahí, sin opción de mantenerlas en el dispositivo.",
+        "ar": "إلى سحابة Amazon. منذ 28 مارس 2025، يُرسَل كل طلب إليها، دون خيار لإبقائه على الجهاز."
+      },
+      {
+        "en": "People at Amazon, who review a small sample of recordings to improve Alexa.",
+        "es": "A personas de Amazon, que revisan una pequeña muestra de grabaciones para mejorar Alexa.",
+        "ar": "إلى موظفين في Amazon يراجعون عيّنة صغيرة من التسجيلات لتحسين Alexa."
+      },
+      {
+        "en": "Amazon's ad system. What you ask Alexa can shape the ads you see.",
+        "es": "Al sistema de anuncios de Amazon. Lo que le pides a Alexa puede influir en los anuncios que ves.",
+        "ar": "إلى نظام الإعلانات في Amazon. ما تطلبه من Alexa قد يؤثر على الإعلانات التي تراها."
+      },
+      {
+        "en": "Companies that make Alexa skills. They can get your advertising ID and sometimes your name, email, or location.",
+        "es": "A las empresas que crean skills para Alexa. Pueden obtener tu ID de publicidad y a veces tu nombre, correo o ubicación.",
+        "ar": "إلى الشركات التي تصنع مهارات Alexa. يمكنها الحصول على معرّف الإعلانات الخاص بك، وأحيانًا اسمك أو بريدك الإلكتروني أو موقعك."
+      },
+      {
+        "en": "Police, if they bring a warrant or court order.",
+        "es": "A la policía, si presenta una orden judicial.",
+        "ar": "إلى الشرطة، إذا قدّمت مذكرة أو أمرًا من المحكمة."
+      }
     ],
-    "sources": ["faq", "techcrunch", "police"]
+    "sources": [
+      "faq",
+      "techcrunch",
+      "police"
+    ]
   },
-
   "notes": [
     {
       "id": "removed-option",
-      "showIf": { "changed": ["yes", "unsure"] },
-      "text": { "en": "If you once chose \"Do Not Send Voice Recordings,\" that option is gone. Amazon removed it on March 28, 2025 and moved those users to \"Don't save recordings.\" Check that your settings still look the way you left them." },
+      "showIf": {
+        "changed": [
+          "yes",
+          "unsure"
+        ]
+      },
+      "text": {
+        "en": "If you once chose \"Do Not Send Voice Recordings,\" that option is gone. Amazon removed it on March 28, 2025 and moved those users to \"Don't save recordings.\" Check that your settings still look the way you left them.",
+        "es": "Si alguna vez elegiste \"Do Not Send Voice Recordings\", esa opción ya no existe. Amazon la eliminó el 28 de marzo de 2025 y pasó a esos usuarios a \"Don't save recordings\". Revisa que tus ajustes sigan como los dejaste.",
+        "ar": "إذا سبق أن اخترت \"Do Not Send Voice Recordings\"، فهذا الخيار لم يعد موجودًا. ألغته Amazon في 28 مارس 2025 ونقلت هؤلاء المستخدمين إلى \"Don't save recordings\". تأكد من أن إعداداتك ما زالت كما تركتها."
+      },
       "source": "techcrunch"
     }
   ],
-
   "steps": [
     {
       "id": "recordings",
-      "title": { "en": "Stop saving your voice recordings" },
-      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data", "Voice and Typed Requests"],
-      "action": { "en": "Choose \"Don't save recordings,\" or keep them for 3 months." },
-      "why": { "en": "Saved recordings can be reviewed and used to train Amazon's systems. \"Don't save\" deletes the audio after Alexa answers. Transcripts stay for 30 days, and Voice ID stops working." },
+      "title": {
+        "en": "Stop saving your voice recordings",
+        "es": "Deja de guardar tus grabaciones de voz",
+        "ar": "أوقف حفظ تسجيلاتك الصوتية"
+      },
+      "path": [
+        "More",
+        "Alexa Privacy",
+        "Manage Your Alexa Data",
+        "Voice and Typed Requests"
+      ],
+      "action": {
+        "en": "Choose \"Don't save recordings,\" or keep them for 3 months.",
+        "es": "Elige \"Don't save recordings\" o guárdalas solo 3 meses.",
+        "ar": "اختر \"Don't save recordings\" أو احتفظ بها لمدة 3 أشهر فقط."
+      },
+      "why": {
+        "en": "Saved recordings can be reviewed and used to train Amazon's systems. \"Don't save\" deletes the audio after Alexa answers. Transcripts stay for 30 days, and Voice ID stops working.",
+        "es": "Las grabaciones guardadas se pueden revisar y usar para entrenar los sistemas de Amazon. \"Don't save\" borra el audio después de que Alexa responde. Las transcripciones se quedan 30 días y Voice ID deja de funcionar.",
+        "ar": "يمكن مراجعة التسجيلات المحفوظة واستخدامها لتدريب أنظمة Amazon. خيار \"Don't save\" يحذف الصوت بعد أن تجيب Alexa. تبقى النصوص المكتوبة 30 يومًا، ويتوقف Voice ID عن العمل."
+      },
       "source": "voice-history"
     },
     {
       "id": "delete-history",
-      "title": { "en": "Delete the history Alexa already has" },
-      "path": ["More", "Alexa Privacy", "Review Alexa History"],
-      "why": { "en": "This clears past recordings, including ones Alexa made by mistake when it misheard its wake word." },
+      "title": {
+        "en": "Delete the history Alexa already has",
+        "es": "Borra el historial que Alexa ya tiene",
+        "ar": "احذف السجل الموجود لدى Alexa"
+      },
+      "path": [
+        "More",
+        "Alexa Privacy",
+        "Review Alexa History"
+      ],
+      "why": {
+        "en": "This clears past recordings, including ones Alexa made by mistake when it misheard its wake word.",
+        "es": "Esto borra grabaciones anteriores, incluidas las que Alexa hizo por error al confundir su palabra de activación.",
+        "ar": "يمسح هذا التسجيلات السابقة، بما فيها التسجيلات التي التقطتها Alexa بالخطأ عندما أساءت سماع كلمة التنبيه."
+      },
       "source": "review-history"
     },
     {
       "id": "kids",
-      "showIf": { "kids": ["yes", "unsure"] },
-      "title": { "en": "Check each child's profile in the Parent Dashboard" },
-      "where": { "en": "Amazon Parent Dashboard, under each Amazon Kids profile" },
-      "why": { "en": "Amazon kept children's recordings by default until the FTC stepped in. Review what's saved for each child and delete what you don't want kept." },
+      "showIf": {
+        "kids": [
+          "yes",
+          "unsure"
+        ]
+      },
+      "title": {
+        "en": "Check each child's profile in the Parent Dashboard",
+        "es": "Revisa el perfil de cada niño en el Parent Dashboard",
+        "ar": "راجع ملف كل طفل في Parent Dashboard"
+      },
+      "where": {
+        "en": "Amazon Parent Dashboard, under each Amazon Kids profile",
+        "es": "Amazon Parent Dashboard, en cada perfil de Amazon Kids",
+        "ar": "Amazon Parent Dashboard، ضمن كل ملف في Amazon Kids"
+      },
+      "why": {
+        "en": "The FTC charged that Amazon kept children's recordings by default. Review what's saved for each child and delete what you don't want kept.",
+        "es": "La FTC acusó a Amazon de guardar de forma predeterminada las grabaciones de los niños. Revisa lo que hay guardado de cada niño y borra lo que no quieras conservar.",
+        "ar": "اتهمت لجنة التجارة الفيدرالية Amazon بالاحتفاظ بتسجيلات الأطفال بشكل افتراضي. راجع ما هو محفوظ لكل طفل واحذف ما لا تريد الاحتفاظ به."
+      },
       "source": "ftc"
     },
     {
       "id": "human-review",
       "unconfirmedLabel": true,
-      "title": { "en": "Stop your recordings from being used to improve Alexa" },
-      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data"],
-      "why": { "en": "People at Amazon review a small sample of recordings. Turning this off keeps yours out of that sample." },
+      "title": {
+        "en": "Stop your recordings from being used to improve Alexa",
+        "es": "Impide que usen tus grabaciones para mejorar Alexa",
+        "ar": "امنع استخدام تسجيلاتك لتحسين Alexa"
+      },
+      "path": [
+        "More",
+        "Alexa Privacy",
+        "Manage Your Alexa Data"
+      ],
+      "why": {
+        "en": "People at Amazon review a small sample of recordings. Turning this off keeps yours out of that sample.",
+        "es": "Personas de Amazon revisan una pequeña muestra de grabaciones. Si desactivas esto, las tuyas quedan fuera de esa muestra.",
+        "ar": "يراجع موظفون في Amazon عيّنة صغيرة من التسجيلات. إيقاف هذا الخيار يُبعد تسجيلاتك عن تلك العيّنة."
+      },
       "source": "faq"
     },
     {
       "id": "purchasing-off",
-      "showIf": { "shop": ["no", "unsure"] },
+      "showIf": {
+        "shop": [
+          "no",
+          "unsure"
+        ]
+      },
       "defaultOn": true,
-      "title": { "en": "Turn off voice purchasing" },
-      "path": ["More", "Settings", "Account Settings", "Voice Purchasing"],
-      "why": { "en": "Anyone within earshot can place an order, including a child or a voice on TV." },
+      "title": {
+        "en": "Turn off voice purchasing",
+        "es": "Desactiva las compras por voz",
+        "ar": "أوقف الشراء الصوتي"
+      },
+      "path": [
+        "More",
+        "Settings",
+        "Account Settings",
+        "Voice Purchasing"
+      ],
+      "why": {
+        "en": "Anyone within earshot can place an order, including a child or a voice on TV.",
+        "es": "Cualquiera que esté cerca puede hacer un pedido, incluso un niño o una voz en la tele.",
+        "ar": "يمكن لأي شخص قريب أن يطلب شراء شيء، حتى لو كان طفلًا أو صوتًا من التلفاز."
+      },
       "source": "faq"
     },
     {
       "id": "purchasing-code",
-      "showIf": { "shop": ["yes"] },
+      "showIf": {
+        "shop": [
+          "yes"
+        ]
+      },
       "defaultOn": true,
-      "title": { "en": "Require a code for voice purchases" },
-      "path": ["More", "Settings", "Account Settings", "Voice Purchasing"],
-      "why": { "en": "A voice code blocks orders from anyone who doesn't know it, like a child or a voice on TV." },
+      "title": {
+        "en": "Require a code for voice purchases",
+        "es": "Pide un código para las compras por voz",
+        "ar": "اطلب رمزًا لعمليات الشراء الصوتي"
+      },
+      "path": [
+        "More",
+        "Settings",
+        "Account Settings",
+        "Voice Purchasing"
+      ],
+      "why": {
+        "en": "A voice code blocks orders from anyone who doesn't know it, like a child or a voice on TV.",
+        "es": "Un código de voz bloquea los pedidos de quien no lo sepa, como un niño o una voz en la tele.",
+        "ar": "يمنع الرمز الصوتي الطلبات من أي شخص لا يعرفه، مثل طفل أو صوت من التلفاز."
+      },
       "source": "faq"
     },
     {
       "id": "ads",
-      "title": { "en": "Turn off interest-based ads from Alexa" },
-      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data"],
-      "why": { "en": "What you ask Alexa can shape your ads. Amazon's own example is that asking Alexa to order paper towels can bring ads for cleaning products." },
+      "title": {
+        "en": "Turn off interest-based ads from Alexa",
+        "es": "Desactiva los anuncios de Alexa basados en tus intereses",
+        "ar": "أوقف إعلانات Alexa المبنية على اهتماماتك"
+      },
+      "path": [
+        "More",
+        "Alexa Privacy",
+        "Manage Your Alexa Data"
+      ],
+      "why": {
+        "en": "What you ask Alexa can shape your ads. Amazon's own example is that asking Alexa to order paper towels can bring ads for cleaning products.",
+        "es": "Lo que le pides a Alexa puede influir en tus anuncios. El ejemplo de la propia Amazon: pedirle a Alexa que compre toallas de papel puede traer anuncios de productos de limpieza.",
+        "ar": "ما تطلبه من Alexa قد يؤثر على إعلاناتك. ومثال Amazon نفسها: طلب مناديل ورقية من Alexa قد يجلب إعلانات لمنتجات التنظيف."
+      },
       "source": "faq"
     },
     {
       "id": "sidewalk",
       "defaultOn": true,
-      "title": { "en": "Turn off Amazon Sidewalk" },
-      "path": ["More", "Settings", "Account Management", "Amazon Sidewalk"],
-      "why": { "en": "Sidewalk shares a small part of your internet connection with nearby Amazon devices, including ones your neighbors own." },
+      "title": {
+        "en": "Turn off Amazon Sidewalk",
+        "es": "Desactiva Amazon Sidewalk",
+        "ar": "أوقف Amazon Sidewalk"
+      },
+      "path": [
+        "More",
+        "Settings",
+        "Account Management",
+        "Amazon Sidewalk"
+      ],
+      "why": {
+        "en": "Sidewalk shares a small part of your internet connection with nearby Amazon devices, including ones your neighbors own.",
+        "es": "Sidewalk comparte una pequeña parte de tu conexión a internet con dispositivos Amazon cercanos, incluidos los de tus vecinos.",
+        "ar": "تشارك Sidewalk جزءًا صغيرًا من اتصالك بالإنترنت مع أجهزة Amazon القريبة، بما فيها أجهزة جيرانك."
+      },
       "source": "sidewalk"
     },
     {
       "id": "follow-up",
-      "showIf": { "alexaplus": ["yes", "unsure"] },
+      "showIf": {
+        "alexaplus": [
+          "yes",
+          "unsure"
+        ]
+      },
       "defaultOn": true,
-      "title": { "en": "Turn off Follow Up Mode" },
-      "say": { "en": "Alexa, turn off Follow Up Mode." },
-      "why": { "en": "Follow Up Mode keeps listening for a moment after Alexa answers, without the wake word. Alexa+ turns it on." },
+      "title": {
+        "en": "Turn off Follow Up Mode",
+        "es": "Desactiva Follow Up Mode",
+        "ar": "أوقف Follow Up Mode"
+      },
+      "say": {
+        "en": "Alexa, turn off Follow Up Mode."
+      },
+      "why": {
+        "en": "Follow Up Mode keeps listening for a moment after Alexa answers, without the wake word. Alexa+ turns it on.",
+        "es": "Follow Up Mode sigue escuchando un momento después de que Alexa responde, sin la palabra de activación. Alexa+ lo activa.",
+        "ar": "يواصل Follow Up Mode الاستماع لحظة بعد أن تجيب Alexa، دون كلمة التنبيه. ويفعّله Alexa+."
+      },
       "source": "faq"
     },
     {
       "id": "chat-history",
-      "showIf": { "alexaplus": ["yes", "unsure"], "screen": ["yes", "both", "unsure"] },
+      "showIf": {
+        "alexaplus": [
+          "yes",
+          "unsure"
+        ],
+        "screen": [
+          "yes",
+          "both",
+          "unsure"
+        ]
+      },
       "defaultOn": true,
-      "title": { "en": "Hide your chat history on the Echo Show screen" },
-      "where": { "en": "Your Echo Show's settings" },
-      "why": { "en": "With Alexa+, your conversations show on the screen, where anyone in the room can read them." },
+      "title": {
+        "en": "Hide your chat history on the Echo Show screen",
+        "es": "Oculta tu historial de conversación en la pantalla del Echo Show",
+        "ar": "أخفِ سجل محادثاتك على شاشة Echo Show"
+      },
+      "where": {
+        "en": "Your Echo Show's settings",
+        "es": "Los ajustes de tu Echo Show",
+        "ar": "إعدادات Echo Show"
+      },
+      "why": {
+        "en": "With Alexa+, your conversations show on the screen, where anyone in the room can read them.",
+        "es": "Con Alexa+, tus conversaciones aparecen en la pantalla, donde cualquiera en la habitación puede leerlas.",
+        "ar": "مع Alexa+، تظهر محادثاتك على الشاشة، حيث يمكن لأي شخص في الغرفة قراءتها."
+      },
       "source": "faq"
     },
     {
       "id": "skills",
-      "title": { "en": "Review what skills can see, and reset your ad ID" },
-      "path": ["More", "Alexa Privacy", "Manage Skill Permissions and Ad Preferences"],
-      "why": { "en": "Skills made by other companies can get your advertising ID and sometimes your name, email, or location. Deleting your Alexa data doesn't delete their copies." },
+      "title": {
+        "en": "Review what skills can see, and reset your ad ID",
+        "es": "Revisa qué pueden ver las skills y restablece tu ID de publicidad",
+        "ar": "راجع ما يمكن للمهارات رؤيته، وأعد تعيين معرّف الإعلانات"
+      },
+      "path": [
+        "More",
+        "Alexa Privacy",
+        "Manage Skill Permissions and Ad Preferences"
+      ],
+      "why": {
+        "en": "Skills made by other companies can get your advertising ID and sometimes your name, email, or location. Deleting your Alexa data doesn't delete their copies.",
+        "es": "Las skills de otras empresas pueden obtener tu ID de publicidad y a veces tu nombre, correo o ubicación. Borrar tus datos de Alexa no borra las copias que ellas tienen.",
+        "ar": "يمكن للمهارات التي تصنعها شركات أخرى الحصول على معرّف الإعلانات الخاص بك، وأحيانًا اسمك أو بريدك الإلكتروني أو موقعك. حذف بيانات Alexa لا يحذف النسخ الموجودة لديها."
+      },
       "source": "faq"
     },
     {
       "id": "smart-home",
-      "title": { "en": "Auto-delete your smart home history" },
-      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data", "Smart Home Device History"],
-      "why": { "en": "Alexa keeps a log of your smart home devices, even when you switch them by hand." },
+      "title": {
+        "en": "Auto-delete your smart home history",
+        "es": "Borra automáticamente tu historial del hogar inteligente",
+        "ar": "فعّل الحذف التلقائي لسجل المنزل الذكي"
+      },
+      "path": [
+        "More",
+        "Alexa Privacy",
+        "Manage Your Alexa Data",
+        "Smart Home Device History"
+      ],
+      "why": {
+        "en": "Alexa keeps a log of your smart home devices, even when you switch them by hand.",
+        "es": "Alexa guarda un registro de tus dispositivos inteligentes, incluso cuando los cambias a mano.",
+        "ar": "تحتفظ Alexa بسجل لأجهزة منزلك الذكية، حتى عندما تشغّلها أو توقفها بيدك."
+      },
       "source": "faq"
     },
     {
       "id": "presence",
       "defaultOn": true,
-      "title": { "en": "Turn off presence detection" },
-      "where": { "en": "Your Echo's device settings, on models that have it" },
-      "why": { "en": "Some Echo models sense when someone is nearby using ultrasound and Wi‑Fi signals." },
+      "title": {
+        "en": "Turn off presence detection",
+        "es": "Desactiva la detección de presencia",
+        "ar": "أوقف استشعار الوجود"
+      },
+      "where": {
+        "en": "Your Echo's device settings, on models that have it",
+        "es": "Los ajustes de tu Echo, en los modelos que la tienen",
+        "ar": "إعدادات جهاز Echo، في الطرازات التي تدعمه"
+      },
+      "why": {
+        "en": "Some Echo models sense when someone is nearby using ultrasound and Wi‑Fi signals.",
+        "es": "Algunos modelos Echo detectan cuándo hay alguien cerca usando ultrasonido y señales de Wi‑Fi.",
+        "ar": "تستشعر بعض طرازات Echo وجود شخص قريب باستخدام الموجات فوق الصوتية وإشارات Wi‑Fi."
+      },
       "source": "faq"
     },
     {
       "id": "mic-button",
       "habit": true,
-      "title": { "en": "Press the microphone off button when you want privacy" },
-      "where": { "en": "The button on your Echo" },
-      "why": { "en": "It cuts power to the microphones. A red light shows they're off." },
+      "title": {
+        "en": "Press the microphone off button when you want privacy",
+        "es": "Pulsa el botón para apagar el micrófono cuando quieras privacidad",
+        "ar": "اضغط زر إيقاف الميكروفون عندما تريد الخصوصية"
+      },
+      "where": {
+        "en": "The button on your Echo",
+        "es": "El botón de tu Echo",
+        "ar": "الزر الموجود على جهاز Echo"
+      },
+      "why": {
+        "en": "It cuts power to the microphones. A red light shows they're off.",
+        "es": "Corta la corriente de los micrófonos. Una luz roja indica que están apagados.",
+        "ar": "يقطع الكهرباء عن الميكروفونات. ويدل الضوء الأحمر على أنها متوقفة."
+      },
       "source": "faq"
     }
   ]
