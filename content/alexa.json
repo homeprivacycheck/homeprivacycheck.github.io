@@ -1,0 +1,210 @@
+{
+  "id": "alexa",
+  "researcher": "William",
+  "checked": "2026-11-20",
+  "status": "draft",
+  "sources": {
+    "faq": { "label": "Amazon, Alexa and Alexa Device FAQs", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201602230" },
+    "voice-history": { "label": "Amazon help, voice recording settings", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH" },
+    "review-history": { "label": "Amazon help, review Alexa history", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GHXNJNLTRWCTBBGW" },
+    "sidewalk": { "label": "Amazon help, Amazon Sidewalk", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GZ4VSNFMBDHLRJUK" },
+    "ftc": { "label": "FTC and DOJ, United States v. Amazon.com (Alexa), 2023", "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/amazon-alexa" },
+    "techcrunch": { "label": "TechCrunch, March 15, 2025", "url": "https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28" },
+    "police": { "label": "Amazon, law enforcement information requests", "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYSDRGWQ2C2CRYEF" }
+  },
+
+  "questions": [
+    {
+      "id": "screen",
+      "prompt": { "en": "Does your Echo have a screen?" },
+      "context": { "en": "Echo Show models have a screen and a camera, which changes what your Echo can collect." },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes, it's an Echo Show" } },
+        { "value": "no", "label": { "en": "No, it's a speaker" } },
+        { "value": "both", "label": { "en": "I have both kinds" } },
+        { "value": "unsure", "label": { "en": "I'm not sure" } }
+      ]
+    },
+    {
+      "id": "kids",
+      "prompt": { "en": "Do any children use your Echo?" },
+      "context": { "en": "In 2023 the FTC found that Amazon kept children's voice recordings by default, even after some parents asked for them to be deleted." },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes" } },
+        { "value": "no", "label": { "en": "No" } },
+        { "value": "unsure", "label": { "en": "I'm not sure" } }
+      ]
+    },
+    {
+      "id": "shop",
+      "prompt": { "en": "Do you ever buy things by asking Alexa?" },
+      "context": { "en": "Voice purchasing is turned on when you set up an Echo, whether you use it or not." },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes" } },
+        { "value": "no", "label": { "en": "No" } },
+        { "value": "unsure", "label": { "en": "I'm not sure" } }
+      ]
+    },
+    {
+      "id": "alexaplus",
+      "prompt": { "en": "Have you switched to Alexa+?" },
+      "context": { "en": "Alexa+ is Amazon's newer assistant. It opened to everyone in the US in February 2026 and turns on some extra listening features." },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes" } },
+        { "value": "no", "label": { "en": "No" } },
+        { "value": "unsure", "label": { "en": "I'm not sure" } }
+      ]
+    },
+    {
+      "id": "changed",
+      "prompt": { "en": "Have you ever changed Alexa's privacy settings?" },
+      "context": { "en": "Amazon removed one of its privacy options in March 2025, so a choice you made before then may not work the way you left it." },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes" } },
+        { "value": "no", "label": { "en": "No" } },
+        { "value": "unsure", "label": { "en": "I don't remember" } }
+      ]
+    }
+  ],
+
+  "collects": {
+    "picks_up": [
+      { "en": "Your voice after the wake word, plus a moment before it. A TV or a word like \"Alex\" can wake it by mistake." },
+      { "en": "A log of your smart home devices, even when you change them by hand instead of asking Alexa." },
+      { "en": "On an Echo Show, the camera, for video calls, Live View, and face recognition." },
+      { "en": "On some models, whether someone is in the room, sensed with ultrasound and Wi‑Fi signals." }
+    ],
+    "goes_to": [
+      { "en": "Amazon's cloud. Since March 28, 2025, every request goes there, with no option to keep it on the device." },
+      { "en": "People at Amazon, who review a small sample of recordings to improve Alexa." },
+      { "en": "Amazon's ad system. What you ask Alexa can shape the ads you see." },
+      { "en": "Companies that make Alexa skills. They can get your advertising ID and sometimes your name, email, or location." },
+      { "en": "Police, if they bring a warrant or court order." }
+    ],
+    "sources": ["faq", "techcrunch", "police"]
+  },
+
+  "notes": [
+    {
+      "id": "removed-option",
+      "showIf": { "changed": ["yes", "unsure"] },
+      "text": { "en": "If you once chose \"Do Not Send Voice Recordings,\" that option is gone. Amazon removed it on March 28, 2025 and moved those users to \"Don't save recordings.\" Check that your settings still look the way you left them." },
+      "source": "techcrunch"
+    }
+  ],
+
+  "steps": [
+    {
+      "id": "recordings",
+      "title": { "en": "Stop saving your voice recordings" },
+      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data", "Voice and Typed Requests"],
+      "action": { "en": "Choose \"Don't save recordings,\" or keep them for 3 months." },
+      "why": { "en": "Saved recordings can be reviewed and used to train Amazon's systems. \"Don't save\" deletes the audio after Alexa answers. Transcripts stay for 30 days, and Voice ID stops working." },
+      "source": "voice-history"
+    },
+    {
+      "id": "delete-history",
+      "title": { "en": "Delete the history Alexa already has" },
+      "path": ["More", "Alexa Privacy", "Review Alexa History"],
+      "why": { "en": "This clears past recordings, including ones Alexa made by mistake when it misheard its wake word." },
+      "source": "review-history"
+    },
+    {
+      "id": "kids",
+      "showIf": { "kids": ["yes", "unsure"] },
+      "title": { "en": "Check each child's profile in the Parent Dashboard" },
+      "where": { "en": "Amazon Parent Dashboard, under each Amazon Kids profile" },
+      "why": { "en": "Amazon kept children's recordings by default until the FTC stepped in. Review what's saved for each child and delete what you don't want kept." },
+      "source": "ftc"
+    },
+    {
+      "id": "human-review",
+      "unconfirmedLabel": true,
+      "title": { "en": "Stop your recordings from being used to improve Alexa" },
+      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data"],
+      "why": { "en": "People at Amazon review a small sample of recordings. Turning this off keeps yours out of that sample." },
+      "source": "faq"
+    },
+    {
+      "id": "purchasing-off",
+      "showIf": { "shop": ["no", "unsure"] },
+      "defaultOn": true,
+      "title": { "en": "Turn off voice purchasing" },
+      "path": ["More", "Settings", "Account Settings", "Voice Purchasing"],
+      "why": { "en": "Anyone within earshot can place an order, including a child or a voice on TV." },
+      "source": "faq"
+    },
+    {
+      "id": "purchasing-code",
+      "showIf": { "shop": ["yes"] },
+      "defaultOn": true,
+      "title": { "en": "Require a code for voice purchases" },
+      "path": ["More", "Settings", "Account Settings", "Voice Purchasing"],
+      "why": { "en": "A voice code blocks orders from anyone who doesn't know it, like a child or a voice on TV." },
+      "source": "faq"
+    },
+    {
+      "id": "ads",
+      "title": { "en": "Turn off interest-based ads from Alexa" },
+      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data"],
+      "why": { "en": "What you ask Alexa can shape your ads. Amazon's own example is that asking Alexa to order paper towels can bring ads for cleaning products." },
+      "source": "faq"
+    },
+    {
+      "id": "sidewalk",
+      "defaultOn": true,
+      "title": { "en": "Turn off Amazon Sidewalk" },
+      "path": ["More", "Settings", "Account Management", "Amazon Sidewalk"],
+      "why": { "en": "Sidewalk shares a small part of your internet connection with nearby Amazon devices, including ones your neighbors own." },
+      "source": "sidewalk"
+    },
+    {
+      "id": "follow-up",
+      "showIf": { "alexaplus": ["yes", "unsure"] },
+      "defaultOn": true,
+      "title": { "en": "Turn off Follow Up Mode" },
+      "say": { "en": "Alexa, turn off Follow Up Mode." },
+      "why": { "en": "Follow Up Mode keeps listening for a moment after Alexa answers, without the wake word. Alexa+ turns it on." },
+      "source": "faq"
+    },
+    {
+      "id": "chat-history",
+      "showIf": { "alexaplus": ["yes", "unsure"], "screen": ["yes", "both", "unsure"] },
+      "defaultOn": true,
+      "title": { "en": "Hide your chat history on the Echo Show screen" },
+      "where": { "en": "Your Echo Show's settings" },
+      "why": { "en": "With Alexa+, your conversations show on the screen, where anyone in the room can read them." },
+      "source": "faq"
+    },
+    {
+      "id": "skills",
+      "title": { "en": "Review what skills can see, and reset your ad ID" },
+      "path": ["More", "Alexa Privacy", "Manage Skill Permissions and Ad Preferences"],
+      "why": { "en": "Skills made by other companies can get your advertising ID and sometimes your name, email, or location. Deleting your Alexa data doesn't delete their copies." },
+      "source": "faq"
+    },
+    {
+      "id": "smart-home",
+      "title": { "en": "Auto-delete your smart home history" },
+      "path": ["More", "Alexa Privacy", "Manage Your Alexa Data", "Smart Home Device History"],
+      "why": { "en": "Alexa keeps a log of your smart home devices, even when you switch them by hand." },
+      "source": "faq"
+    },
+    {
+      "id": "presence",
+      "defaultOn": true,
+      "title": { "en": "Turn off presence detection" },
+      "where": { "en": "Your Echo's device settings, on models that have it" },
+      "why": { "en": "Some Echo models sense when someone is nearby using ultrasound and Wi‑Fi signals." },
+      "source": "faq"
+    },
+    {
+      "id": "mic-button",
+      "habit": true,
+      "title": { "en": "Press the microphone off button when you want privacy" },
+      "where": { "en": "The button on your Echo" },
+      "why": { "en": "It cuts power to the microphones. A red light shows they're off." },
+      "source": "faq"
+    }
+  ]
+}

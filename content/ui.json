@@ -1,0 +1,77 @@
+{
+  "languages": [
+    { "code": "en", "label": "English", "ready": true, "dir": "ltr" },
+    { "code": "es", "label": "Español", "ready": false, "dir": "ltr" },
+    { "code": "ar", "label": "العربية", "ready": false, "dir": "rtl" }
+  ],
+  "strings": {
+    "en": {
+      "title": "Smart home privacy check",
+      "language": "Language",
+      "coming_soon_lang": "coming soon",
+      "large_text": "Larger text",
+
+      "welcome_title": "Find the privacy settings worth changing on the devices in your home.",
+      "welcome_body": "Tell us which smart devices you have and answer a few questions about how you use them. You'll get a checklist of settings to change, with the exact menu for each one.",
+      "promise_free": "Free, with no account and nothing to download",
+      "promise_private": "Your answers stay on this phone. Nothing is sent anywhere.",
+      "promise_sources": "Every step shows where we found it",
+      "start": "Start the check",
+      "resume": "Go back to my checklist",
+      "resume_mid": "Pick up where you left off",
+      "start_over": "Start over",
+      "reset_confirm": "Clear your answers and start over?",
+
+      "before_kicker": "Before we start",
+      "before_title": "How well do you know what your smart devices collect about you?",
+      "before_context": "There's no wrong answer. We'll ask again at the end so you can compare.",
+      "scale": ["Not at all", "A little", "Somewhat", "Pretty well", "Very well"],
+
+      "devices_kicker": "Your home",
+      "devices_title": "Which of these do you have at home?",
+      "devices_context": "Pick all that apply.",
+      "coming_soon": "Checklist coming soon",
+      "coming_soon_note": "We're still checking this device's settings against the company's own help pages.",
+
+      "q_kicker": "{device}, question {n} of {total}",
+      "learn_title": "What your {device} collects",
+      "picks_up": "What it picks up",
+      "goes_to": "Where it goes",
+      "sources": "Sources",
+
+      "back": "Back",
+      "next": "Next",
+      "see_checklist": "See my checklist",
+      "next_device": "Next device",
+      "error_pick": "Pick an answer to continue.",
+      "error_device": "Pick at least one device to continue.",
+
+      "check_kicker": "Your checklist",
+      "check_title_one": "{n} changes to make on your {device}",
+      "check_title_many": "{n} changes to make",
+      "check_progress": "{done} of {n} done",
+      "check_all_done": "All {n} done. You've worked through every step on this list.",
+      "check_help": "Open each device's app and work down the list. Check off a setting once you've changed it. Menu names can differ slightly in your app.",
+      "saved_note": "Your progress is saved in this browser only, so you can switch to the app and come back.",
+      "legend": "Still has settings to change",
+      "on_by_default": "On by default",
+      "habit": "Habit",
+      "say": "Say",
+      "where": "Where",
+      "unconfirmed": "The exact name of this setting may differ. Look for the closest match.",
+      "source": "Source",
+      "checked": "Steps checked against the company's help pages on {date}.",
+
+      "after_kicker": "Before you go",
+      "after_title": "Now, how well do you know what your smart devices collect?",
+      "after_result": "You started at \"{before}\" and now say \"{after}.\"",
+      "after_private": "This stays on your phone. We don't collect it.",
+
+      "print": "Print or save as PDF",
+      "share": "Share this check",
+      "share_copied": "Link copied",
+
+      "footer": "Made by SI 332 Group 10 at the University of Michigan School of Information. This site has no ads and no tracking, and it doesn't send your answers anywhere."
+    }
+  }
+}

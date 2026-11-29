@@ -1,0 +1,68 @@
+{
+  "devices": [
+    {
+      "id": "alexa",
+      "status": "ready",
+      "name": {
+        "en": "Amazon Alexa"
+      },
+      "short": {
+        "en": "Alexa"
+      },
+      "examples": {
+        "en": "Echo, Echo Dot, Echo Show"
+      },
+      "room": "living",
+      "glyph": "speaker",
+      "marker": [262, 64]
+    },
+    {
+      "id": "ring",
+      "status": "research",
+      "name": {
+        "en": "Ring doorbell or camera"
+      },
+      "short": {
+        "en": "Ring"
+      },
+      "examples": {
+        "en": "Video Doorbell, Stick Up Cam"
+      },
+      "room": "entry",
+      "glyph": "doorbell",
+      "marker": [24, 156]
+    },
+    {
+      "id": "roomba",
+      "status": "research",
+      "name": {
+        "en": "iRobot Roomba"
+      },
+      "short": {
+        "en": "Roomba"
+      },
+      "examples": {
+        "en": "Any Roomba robot vacuum"
+      },
+      "room": "bedroom",
+      "glyph": "vacuum",
+      "marker": [276, 186]
+    },
+    {
+      "id": "fridge",
+      "status": "research",
+      "name": {
+        "en": "Smart fridge"
+      },
+      "short": {
+        "en": "Fridge"
+      },
+      "examples": {
+        "en": "Any fridge that connects to Wi‑Fi"
+      },
+      "room": "kitchen",
+      "glyph": "fridge",
+      "marker": [36, 40]
+    }
+  ]
+}
