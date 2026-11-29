@@ -234,7 +234,7 @@ h2 {
   padding: 12px;
 }
 .plan svg { display: block; width: 100%; height: auto; }
-.plan .room-label { font: 700 8.5px var(--sans); letter-spacing: .12em; fill: var(--mute); text-transform: uppercase; }
+.plan .room-label { font: 700 8px var(--sans); letter-spacing: .12em; fill: var(--mute); text-transform: uppercase; paint-order: stroke; stroke: var(--card); stroke-width: 3.5px; stroke-linejoin: round; }
 .plan .marker { cursor: default; }
 .plan.pick .marker.ready, .plan .marker.roams { cursor: pointer; }
 .plan-caption { margin-top: .6rem; font-size: .78rem; color: var(--mute); text-wrap: pretty; }

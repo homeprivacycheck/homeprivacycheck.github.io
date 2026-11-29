@@ -156,7 +156,24 @@
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var CHECK_SMALL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-  var ROOMBA_ROUTE = 'M236 206 L236 168 L172 168 L172 104 L152 104 L152 17 L318 17 L318 46 L156 46 L156 68 L84 68 L84 96 L112 96 L112 68 L156 68 L156 104 L172 104 L172 168 L236 168 Z';
+  /* Corners of the Roomba's route, rounded so it turns the way a robot vacuum does. */
+  function roundedRoute(pts, r) {
+    function f(n) { return Math.round(n * 100) / 100; }
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length - 1; i++) {
+      var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      var l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+      var k = Math.min(r, l1 / 2, l2 / 2);
+      d += ' L' + f(b[0] + (a[0] - b[0]) * k / l1) + ' ' + f(b[1] + (a[1] - b[1]) * k / l1) +
+        ' Q' + b[0] + ' ' + b[1] + ' ' + f(b[0] + (c[0] - b[0]) * k / l2) + ' ' + f(b[1] + (c[1] - b[1]) * k / l2);
+    }
+    var z = pts[pts.length - 1];
+    return d + ' L' + z[0] + ' ' + z[1];
+  }
+  var ROOMBA_ROUTE = roundedRoute([
+    [256, 212], [256, 146], [304, 146], [304, 34], [146, 34], [146, 108], [40, 108], [40, 40],
+    [112, 40], [112, 88], [318, 88], [318, 158], [248, 158], [248, 212], [256, 212]
+  ], 8);
   var roombaFrame = null;
 
   function playRoomba() {
@@ -203,49 +220,98 @@
     roombaFrame = requestAnimationFrame(frame);
   }
 
-  /* An architectural plan: thick outer walls, thinner inner walls with door
-     openings, quarter-circle door swings, window marks, light furniture. */
+  /* An architectural plan drawn to one scale (1 unit is about 3 cm): solid
+     walls, window symbols set into the walls, door leaves with their swings,
+     tile in the wet rooms, and furniture sized like the real thing. Drawn in
+     layers so nothing crosses a room label: floors, furniture, doors, walls,
+     windows, the Roomba route, labels with a paper halo, then the markers. */
   function floorPlan(mode) {
-    var ink = '#1D1B17', mute = '#A39B8B', paper = '#FBF8F1', stamp = '#C8401E';
+    var ink = '#1D1B17', mute = '#A39B8B', paper = '#FBF8F1', stamp = '#C8401E', tint = '#F1EBDF';
     var s = '';
     s += '<svg viewBox="0 0 340 240" role="img" aria-hidden="true">';
-    // furniture (light)
-    s += '<g fill="none" stroke="' + mute + '" stroke-width="1.1" stroke-linejoin="round">';
-    s += '<path d="M14 72h22M14 72v40M14 112h40"/>';                         // kitchen counter
-    s += '<rect x="58" y="22" width="34" height="22" rx="2"/>';               // kitchen table
-    s += '<rect x="168" y="86" width="74" height="24" rx="5"/><path d="M172 98h66"/>'; // sofa
-    s += '<rect x="196" y="40" width="34" height="20" rx="1.5"/>';           // coffee table
-    s += '<rect x="262" y="142" width="54" height="72" rx="3"/><path d="M262 160h54"/><rect x="268" y="146" width="18" height="10" rx="2"/><rect x="292" y="146" width="18" height="10" rx="2"/>'; // bed
-    s += '<rect x="22" y="196" width="24" height="18" rx="2"/>';              // entry bench
-    s += '</g>';
-    // door swings
-    s += '<g fill="none" stroke="' + ink + '" stroke-width="1" stroke-opacity=".55">';
-    s += '<path d="M6 210 A34 34 0 0 1 40 176"/><path d="M6 210 L40 210" stroke-opacity=".35"/>'; // front door
-    s += '<path d="M40 124 A34 34 0 0 0 74 158"/>';                             // entry to kitchen
-    s += '<path d="M130 160 A34 34 0 0 1 164 194"/>';                           // entry to hall
-    s += '<path d="M210 150 A34 34 0 0 0 244 184"/>';                           // hall to bedroom
-    s += '</g>';
-    // windows
-    s += '<g stroke="' + ink + '" stroke-width="1">';
-    s += '<path d="M44 4.5h44M44 7.5h44"/><path d="M196 4.5h60M196 7.5h60"/><path d="M332.5 150v46M335.5 150v46"/>';
-    s += '</g>';
-    // walls
-    s += '<g fill="none" stroke="' + ink + '" stroke-linecap="square">';
-    s += '<path stroke-width="5" d="M44 6H6v170M6 210v24h328v-38M334 150V6H256M196 6H88"/>';
-    s += '<path stroke-width="3" d="M130 6v44M130 86v38M6 124h34M76 124h54M130 124h10M200 124h134M130 124v36M130 196v38M210 124v26M210 186v48"/>';
-    s += '</g>';
-    // labels
-    s += '<text class="room-label" x="62" y="62">' + esc(t('room_kitchen')) + '</text>';
-    s += '<text class="room-label" x="146" y="30">' + esc(t('room_living')) + '</text>';
-    s += '<text class="room-label" x="60" y="150">' + esc(t('room_entry')) + '</text>';
-    s += '<text class="room-label" x="252" y="228">' + esc(t('room_bedroom')) + '</text>';
 
-    // The Roomba's cleaning route: bedroom, hall, a sweep of the living room, a loop through the kitchen, and home.
-    // Drawn faintly at rest. Tapping the Roomba drives it along the route and leaves a trail, the way it maps a home.
+    // floors: tile in the kitchen, entry, and bath; faint boards in the living room and bedroom
+    s += '<defs>';
+    s += '<pattern id="fp-tile" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M11 0V11H0" fill="none" stroke="#EDE7DA" stroke-width=".55"/></pattern>';
+    s += '<pattern id="fp-tile-s" width="6.5" height="6.5" patternUnits="userSpaceOnUse"><path d="M6.5 0V6.5H0" fill="none" stroke="#EDE7DA" stroke-width=".45"/></pattern>';
+    s += '<pattern id="fp-wood" width="48" height="7" patternUnits="userSpaceOnUse"><path d="M0 7H48M18 0V3.5M42 3.5V7" fill="none" stroke="#EFE9DD" stroke-width=".6"/></pattern>';
+    s += '</defs>';
+    s += '<rect x="10" y="10" width="118" height="120" fill="url(#fp-tile)"/>';
+    s += '<rect x="10" y="130" width="96" height="100" fill="url(#fp-tile)"/>';
+    s += '<rect x="106" y="130" width="68" height="100" fill="url(#fp-tile-s)"/>';
+    s += '<rect x="128" y="10" width="202" height="120" fill="url(#fp-wood)"/>';
+    s += '<rect x="174" y="130" width="156" height="100" fill="url(#fp-wood)"/>';
+
+    // furniture
+    s += '<g stroke="' + mute + '" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">';
+    // kitchen: L-shaped counter with a double sink under the window, a four-burner range, the fridge, a table for four
+    s += '<path fill="' + tint + '" d="M10 10H116V26H26V92H10Z"/>';
+    s += '<rect fill="' + paper + '" x="46.5" y="13" width="12.5" height="10" rx="2"/><rect fill="' + paper + '" x="61" y="13" width="12.5" height="10" rx="2"/>';
+    s += '<rect fill="' + paper + '" x="11.5" y="38" width="13" height="27" rx="1"/>';
+    s += '<g fill="none"><circle cx="15" cy="44.5" r="2.4"/><circle cx="21" cy="44.5" r="2.4"/><circle cx="15" cy="58.5" r="2.4"/><circle cx="21" cy="58.5" r="2.4"/></g>';
+    s += '<rect fill="' + tint + '" x="10" y="94" width="20" height="22" rx="1"/><path fill="none" d="M27 94V116"/>';
+    s += '<g fill="' + paper + '"><rect x="64" y="46.5" width="10" height="6" rx="1.5"/><rect x="78" y="46.5" width="10" height="6" rx="1.5"/><rect x="64" y="75.5" width="10" height="6" rx="1.5"/><rect x="78" y="75.5" width="10" height="6" rx="1.5"/>';
+    s += '<rect x="60" y="53" width="32" height="21" rx="2"/></g>';
+    // living room: rug, coffee table, three-seat sofa, armchair, TV on a low console
+    s += '<rect fill="none" stroke-width=".8" x="196" y="40" width="100" height="54" rx="1"/><rect fill="none" stroke-width=".5" x="199.5" y="43.5" width="93" height="47"/>';
+    s += '<rect fill="' + paper + '" x="224" y="50" width="44" height="22" rx="3"/>';
+    s += '<rect fill="' + paper + '" x="196" y="100" width="90" height="26" rx="3.5"/><path fill="none" d="M204 100V119H278V100M228 100V119M253 100V119"/>';
+    s += '<rect fill="' + paper + '" x="152" y="50" width="23" height="24" rx="3.5"/><path fill="none" d="M159 50V74M159 55.5H175M159 68.5H175"/>';
+    s += '<rect fill="' + tint + '" x="214" y="10" width="64" height="8"/><rect fill="' + mute + '" stroke="none" x="224" y="18.6" width="44" height="2" rx=".6"/>';
+    s += '<circle fill="' + paper + '" cx="292.5" cy="112" r="5.5"/><path fill="none" stroke-width=".8" d="M292.5 112l-3-3.6M292.5 112l3.4-2.8M292.5 112l.4 4.2M292.5 112l-4 1.6"/>'; // potted plant
+    // entry: bench and a closet with sliding doors
+    s += '<rect fill="' + paper + '" x="90" y="142" width="14" height="34" rx="1.5"/>';
+    s += '<rect fill="' + tint + '" x="54" y="207" width="50" height="23"/><path fill="none" d="M56 208.5H80M78 211H102"/><path fill="none" stroke-dasharray="1.2 2.2" d="M56 220H102"/>';
+    // bath: tub, vanity with basin, toilet
+    s += '<rect fill="' + paper + '" x="106" y="130" width="68" height="30"/><rect fill="none" x="110.5" y="134" width="59" height="22" rx="9"/><circle fill="none" cx="162" cy="145" r="1.4"/>';
+    s += '<rect fill="' + tint + '" x="106" y="166" width="17" height="26"/><ellipse fill="' + paper + '" cx="114.5" cy="179" rx="5" ry="7.5"/>';
+    s += '<rect fill="' + tint + '" x="106" y="199" width="9" height="18" rx="1"/><ellipse fill="' + paper + '" cx="123.5" cy="208" rx="8.5" ry="6.5"/><ellipse fill="none" cx="124.5" cy="208" rx="5.5" ry="4.2"/>';
+    // bedroom: queen bed with pillows and a turned-back duvet, dresser, Roomba dock
+    s += '<rect fill="' + paper + '" x="268" y="170" width="62" height="54" rx="2"/><rect fill="' + tint + '" x="325" y="170" width="5" height="54"/>';
+    s += '<rect fill="' + paper + '" x="309" y="174.5" width="13" height="21" rx="3.5"/><rect fill="' + paper + '" x="309" y="198.5" width="13" height="21" rx="3.5"/>';
+    s += '<path fill="none" d="M300 170V224M294 170V224"/>';
+    s += '<rect fill="' + tint + '" x="176" y="142" width="15" height="40"/><path fill="none" d="M176 155.3H191M176 168.6H191"/>';
+    s += '<rect fill="' + tint + '" x="249" y="225" width="14" height="5" rx="1"/>';
+    s += '</g>';
+
+    // doors: the leaf drawn open at 90 degrees and the arc it sweeps
+    s += '<g fill="none" stroke="' + ink + '" stroke-linecap="round">';
+    s += '<path stroke-width=".7" stroke-opacity=".45" d="M10 176A34 34 0 0 1 44 210M296 131.75A30 30 0 0 0 326 161.75M172.25 192A28 28 0 0 0 144.25 220"/>';
+    s += '<path stroke-width="1.6" d="M10 210H44M326 131.75V161.75M172.25 220H144.25"/>';
+    s += '</g>';
+
+    // walls: 6-unit exterior, 3.5-unit interior, openings left where doors and passages are
+    s += '<g fill="none" stroke="' + ink + '" stroke-linejoin="miter">';
+    s += '<path stroke-width="6" d="M7 176V7H333V233H7V210"/>';
+    s += '<path stroke-width="3.5" d="M10 130H42M94 130H296M326 130H330M106 130V230M174 130V192M174 220V230M128 10V56"/>';
+    s += '</g>';
+
+    // windows: frame lines at both faces of the wall, glass line through the middle
+    function winH(x1, x2, y) {
+      return '<rect x="' + x1 + '" y="' + y + '" width="' + (x2 - x1) + '" height="6" fill="' + paper + '"/>' +
+        '<path d="M' + x1 + ' ' + (y + .4) + 'H' + x2 + 'M' + x1 + ' ' + (y + 3) + 'H' + x2 + 'M' + x1 + ' ' + (y + 5.6) + 'H' + x2 + '"/>';
+    }
+    function winV(y1, y2, x) {
+      return '<rect x="' + x + '" y="' + y1 + '" width="6" height="' + (y2 - y1) + '" fill="' + paper + '"/>' +
+        '<path d="M' + (x + .4) + ' ' + y1 + 'V' + y2 + 'M' + (x + 3) + ' ' + y1 + 'V' + y2 + 'M' + (x + 5.6) + ' ' + y1 + 'V' + y2 + '"/>';
+    }
+    s += '<g stroke="' + ink + '" stroke-width=".7">';
+    s += winH(36, 84, 4) + winH(144, 196, 4) + winV(30, 100, 330) + winH(186, 236, 230) + winH(128, 152, 230);
+    s += '</g>';
+
+    // The Roomba's cleaning route: out of the bedroom, around the living room, a loop of the kitchen
+    // table, back across the rug, and home to the dock. It keeps to open floor and away from the labels.
     if (device('roomba')) {
-      s += '<path id="roomba-route" d="' + ROOMBA_ROUTE + '" fill="none" stroke="' + mute + '" stroke-width="1.2" stroke-dasharray="1.5 3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>';
+      s += '<path id="roomba-route" d="' + ROOMBA_ROUTE + '" fill="none" stroke="' + mute + '" stroke-width="1.1" stroke-dasharray="1.4 3.4" stroke-linecap="round" opacity=".8"/>';
       s += '<path id="roomba-trail" d="' + ROOMBA_ROUTE + '" pathLength="1" fill="none" stroke="#7A7262" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>';
     }
+
+    // labels sit on open floor, each with a paper halo
+    s += '<text class="room-label" text-anchor="middle" x="76" y="123">' + esc(t('room_kitchen')) + '</text>';
+    s += '<text class="room-label" text-anchor="middle" x="178" y="25">' + esc(t('room_living')) + '</text>';
+    s += '<text class="room-label" text-anchor="middle" x="64" y="192">' + esc(t('room_entry')) + '</text>';
+    s += '<text class="room-label" text-anchor="middle" x="141" y="183">' + esc(t('room_bath')) + '</text>';
+    s += '<text class="room-label" text-anchor="middle" x="210" y="215">' + esc(t('room_bedroom')) + '</text>';
 
     // markers
     DEVICES.forEach(function (d) {

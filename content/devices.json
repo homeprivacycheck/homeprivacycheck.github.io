@@ -14,7 +14,7 @@
       },
       "room": "living",
       "glyph": "speaker",
-      "marker": [262, 64]
+      "marker": [246, 61]
     },
     {
       "id": "ring",
@@ -46,7 +46,7 @@
       },
       "room": "bedroom",
       "glyph": "vacuum",
-      "marker": [236, 206]
+      "marker": [256, 212]
     },
     {
       "id": "fridge",
@@ -62,7 +62,7 @@
       },
       "room": "kitchen",
       "glyph": "fridge",
-      "marker": [36, 40]
+      "marker": [24, 105]
     }
   ]
 }

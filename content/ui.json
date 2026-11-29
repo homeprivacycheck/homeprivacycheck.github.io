@@ -91,7 +91,8 @@
       "room_kitchen": "Kitchen",
       "room_living": "Living room",
       "room_entry": "Entry",
-      "room_bedroom": "Bedroom"
+      "room_bedroom": "Bedroom",
+      "room_bath": "Bath"
     },
     "es": {
       "title": "Revisión de privacidad del hogar",
@@ -130,6 +131,7 @@
       "room_living": "Sala",
       "room_entry": "Entrada",
       "room_bedroom": "Dormitorio",
+      "room_bath": "Baño",
       "q_kicker": "{device}, pregunta {n} de {total}",
       "learn_title": "Qué recoge tu {device}",
       "picks_up": "Qué capta",
@@ -202,6 +204,7 @@
       "room_living": "غرفة المعيشة",
       "room_entry": "المدخل",
       "room_bedroom": "غرفة النوم",
+      "room_bath": "الحمام",
       "q_kicker": "{device}، السؤال {n} من {total}",
       "learn_title": "ما الذي يجمعه جهاز {device}",
       "picks_up": "ما الذي يلتقطه",
