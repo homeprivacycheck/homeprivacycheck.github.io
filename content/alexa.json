@@ -330,14 +330,14 @@
         "Voice and Typed Requests"
       ],
       "action": {
-        "en": "Choose \"Don't save recordings,\" or keep them for 3 months.",
-        "es": "Elige \"Don't save recordings\" o guárdalas solo 3 meses.",
-        "ar": "اختر \"Don't save recordings\" أو احتفظ بها لمدة 3 أشهر فقط."
+        "en": "Choose \"Don't retain,\" or keep them for 3 months.",
+        "es": "Elige \"Don't retain\" o guárdalas solo 3 meses.",
+        "ar": "اختر \"Don't retain\" أو احتفظ بها لمدة 3 أشهر فقط."
       },
       "why": {
-        "en": "Saved recordings can be reviewed and used to train Amazon's systems. \"Don't save\" deletes the audio after Alexa answers. Transcripts stay for 30 days, and Voice ID stops working.",
-        "es": "Las grabaciones guardadas se pueden revisar y usar para entrenar los sistemas de Amazon. \"Don't save\" borra el audio después de que Alexa responde. Las transcripciones se quedan 30 días y Voice ID deja de funcionar.",
-        "ar": "يمكن مراجعة التسجيلات المحفوظة واستخدامها لتدريب أنظمة Amazon. خيار \"Don't save\" يحذف الصوت بعد أن تجيب Alexa. تبقى النصوص المكتوبة 30 يومًا، ويتوقف Voice ID عن العمل."
+        "en": "Saved recordings can be reviewed and used to train Amazon's systems. \"Don't retain\" deletes the audio after Alexa answers. Transcripts stay for 30 days, and Voice ID stops working.",
+        "es": "Las grabaciones guardadas se pueden revisar y usar para entrenar los sistemas de Amazon. \"Don't retain\" borra el audio después de que Alexa responde. Las transcripciones se quedan 30 días y Voice ID deja de funcionar.",
+        "ar": "يمكن مراجعة التسجيلات المحفوظة واستخدامها لتدريب أنظمة Amazon. خيار \"Don't retain\" يحذف الصوت بعد أن تجيب Alexa. تبقى النصوص المكتوبة 30 يومًا، ويتوقف Voice ID عن العمل."
       },
       "source": "voice-history"
     },
@@ -387,7 +387,6 @@
     },
     {
       "id": "human-review",
-      "unconfirmedLabel": true,
       "title": {
         "en": "Stop your recordings from being used to improve Alexa",
         "es": "Impide que usen tus grabaciones para mejorar Alexa",
@@ -396,8 +395,14 @@
       "path": [
         "More",
         "Alexa Privacy",
-        "Manage Your Alexa Data"
+        "Manage Your Alexa Data",
+        "Help improve Alexa"
       ],
+      "action": {
+        "en": "Turn off \"Use of voice recordings.\"",
+        "es": "Desactiva \"Use of voice recordings\".",
+        "ar": "أوقف \"Use of voice recordings\"."
+      },
       "why": {
         "en": "People at Amazon review a small sample of recordings. Turning this off keeps yours out of that sample.",
         "es": "Personas de Amazon revisan una pequeña muestra de grabaciones. Si desactivas esto, las tuyas quedan fuera de esa muestra.",
