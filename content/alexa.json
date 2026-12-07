@@ -31,6 +31,10 @@
     "police": {
       "label": "Amazon, law enforcement information requests",
       "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYSDRGWQ2C2CRYEF"
+    },
+    "alexa-plus": {
+      "label": "Amazon, Alexa+ Trust & Privacy",
+      "url": "https://www.amazon.com/b?ie=UTF8&node=203453976011"
     }
   },
   "questions": [
@@ -538,16 +542,16 @@
         "ar": "أخفِ سجل محادثاتك على شاشة Echo Show"
       },
       "where": {
-        "en": "Your Echo Show's settings",
-        "es": "Los ajustes de tu Echo Show",
-        "ar": "إعدادات Echo Show"
+        "en": "Your Echo Show's settings, or the device's settings in the Alexa app",
+        "es": "Los ajustes de tu Echo Show, o los ajustes del dispositivo en la app de Alexa",
+        "ar": "إعدادات Echo Show، أو إعدادات الجهاز في تطبيق Alexa"
       },
       "why": {
-        "en": "With Alexa+, your conversations show on the screen, where anyone in the room can read them.",
-        "es": "Con Alexa+, tus conversaciones aparecen en la pantalla, donde cualquiera en la habitación puede leerlas.",
-        "ar": "مع Alexa+، تظهر محادثاتك على الشاشة، حيث يمكن لأي شخص في الغرفة قراءتها."
+        "en": "With Alexa+, your chat history shows on the Echo Show by default. Anyone who uses it can read the chats from every profile on your account.",
+        "es": "Con Alexa+, tu historial de conversación aparece en el Echo Show de forma predeterminada. Cualquiera que lo use puede leer las conversaciones de todos los perfiles de tu cuenta.",
+        "ar": "مع Alexa+، يظهر سجل محادثاتك على Echo Show افتراضيًا. ويمكن لأي شخص يستخدمه قراءة محادثات جميع الملفات الشخصية في حسابك."
       },
-      "source": "faq"
+      "source": "alexa-plus"
     },
     {
       "id": "skills",
