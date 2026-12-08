@@ -308,9 +308,9 @@
         ]
       },
       "text": {
-        "en": "If you once chose \"Do Not Send Voice Recordings,\" that option is gone. Amazon removed it on March 28, 2025 and moved those users to \"Don't save recordings.\" Check that your settings still look the way you left them.",
-        "es": "Si alguna vez elegiste \"Do Not Send Voice Recordings\", esa opción ya no existe. Amazon la eliminó el 28 de marzo de 2025 y pasó a esos usuarios a \"Don't save recordings\". Revisa que tus ajustes sigan como los dejaste.",
-        "ar": "إذا سبق أن اخترت \"Do Not Send Voice Recordings\"، فهذا الخيار لم يعد موجودًا. ألغته Amazon في 28 مارس 2025 ونقلت هؤلاء المستخدمين إلى \"Don't save recordings\". تأكد من أن إعداداتك ما زالت كما تركتها."
+        "en": "If you once chose \"Do Not Send Voice Recordings,\" that option is gone. Amazon removed it on March 28, 2025 and moved those users to \"Don't save recordings,\" an option now called \"Don't retain.\" Check that your settings still look the way you left them.",
+        "es": "Si alguna vez elegiste \"Do Not Send Voice Recordings\", esa opción ya no existe. Amazon la eliminó el 28 de marzo de 2025 y pasó a esos usuarios a \"Don't save recordings\", opción que ahora se llama \"Don't retain\". Revisa que tus ajustes sigan como los dejaste.",
+        "ar": "إذا سبق أن اخترت \"Do Not Send Voice Recordings\"، فهذا الخيار لم يعد موجودًا. ألغته Amazon في 28 مارس 2025 ونقلت هؤلاء المستخدمين إلى \"Don't save recordings\"، وهو الخيار الذي يسمى الآن \"Don't retain\". تأكد من أن إعداداتك ما زالت كما تركتها."
       },
       "source": "techcrunch"
     }
@@ -327,7 +327,7 @@
         "More",
         "Alexa Privacy",
         "Manage Your Alexa Data",
-        "Voice and Typed Requests"
+        "Voice Recordings and Transcripts"
       ],
       "action": {
         "en": "Choose \"Don't retain,\" or keep them for 3 months.",
@@ -427,9 +427,20 @@
       "path": [
         "More",
         "Settings",
-        "Account Settings",
-        "Voice Purchasing"
+        {
+          "en": "Your name",
+          "es": "Tu nombre",
+          "ar": "اسمك"
+        },
+        "Account Management",
+        "Voice Purchasing",
+        "Purchase Controls"
       ],
+      "action": {
+        "en": "Choose \"No one.\"",
+        "es": "Elige \"No one\".",
+        "ar": "اختر \"No one\"."
+      },
       "why": {
         "en": "Anyone within earshot can place an order, including a child or a voice on TV.",
         "es": "Cualquiera que esté cerca puede hacer un pedido, incluso un niño o una voz en la tele.",
@@ -453,9 +464,20 @@
       "path": [
         "More",
         "Settings",
-        "Account Settings",
-        "Voice Purchasing"
+        {
+          "en": "Your name",
+          "es": "Tu nombre",
+          "ar": "اسمك"
+        },
+        "Account Management",
+        "Voice Purchasing",
+        "Purchase Controls"
       ],
+      "action": {
+        "en": "Choose \"Anyone with a voice code.\"",
+        "es": "Elige \"Anyone with a voice code\".",
+        "ar": "اختر \"Anyone with a voice code\"."
+      },
       "why": {
         "en": "A voice code blocks orders from anyone who doesn't know it, like a child or a voice on TV.",
         "es": "Un código de voz bloquea los pedidos de quien no lo sepa, como un niño o una voz en la tele.",
@@ -493,6 +515,11 @@
       "path": [
         "More",
         "Settings",
+        {
+          "en": "Your name",
+          "es": "Tu nombre",
+          "ar": "اسمك"
+        },
         "Account Management",
         "Amazon Sidewalk"
       ],
@@ -580,9 +607,9 @@
     {
       "id": "smart-home",
       "title": {
-        "en": "Auto-delete your smart home history",
-        "es": "Borra automáticamente tu historial del hogar inteligente",
-        "ar": "فعّل الحذف التلقائي لسجل المنزل الذكي"
+        "en": "Limit how long Alexa keeps your smart home history",
+        "es": "Limita cuánto tiempo Alexa guarda tu historial del hogar inteligente",
+        "ar": "حدّد مدة احتفاظ Alexa بسجل منزلك الذكي"
       },
       "path": [
         "More",
@@ -590,6 +617,11 @@
         "Manage Your Alexa Data",
         "Smart Home Device History"
       ],
+      "action": {
+        "en": "Choose \"Save history for 3 months.\"",
+        "es": "Elige \"Save history for 3 months\".",
+        "ar": "اختر \"Save history for 3 months\"."
+      },
       "why": {
         "en": "Alexa keeps a log of your smart home devices, even when you switch them by hand.",
         "es": "Alexa guarda un registro de tus dispositivos inteligentes, incluso cuando los cambias a mano.",

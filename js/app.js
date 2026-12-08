@@ -508,7 +508,7 @@
     if (step.habit) body += '<span class="tag-habit">' + esc(t('habit')) + '</span>';
     if (step.path) {
       body += '<p class="path">' + step.path.map(function (p, i) {
-        return (i ? '<span class="sep" aria-hidden="true"></span><span class="sr-only">, </span>' : '') + '<b class="crumb">' + esc(p) + '</b>';
+        return (i ? '<span class="sep" aria-hidden="true"></span><span class="sr-only">, </span>' : '') + '<b class="crumb">' + esc(typeof p === 'string' ? p : L(p)) + '</b>';
       }).join('') + '</p>';
     } else if (step.say) {
       body += '<p class="path"><span class="lbl">' + esc(t('say')) + '</span><b>"' + esc(L(step.say)) + '"</b></p>';
